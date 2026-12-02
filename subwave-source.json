@@ -1,0 +1,93 @@
+{
+  "name": "jamendo",
+  "label": "Jamendo",
+  "description": "Streams Creative Commons music from Jamendo: a catalogue you choose by tags and licence, with genres, years, cover art and similar tracks. No music server needed.",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "idPrefix": "jam",
+  "entry": "index.mjs",
+  "homepage": "https://github.com/getsubwave/source-jamendo",
+  "config": [
+    {
+      "key": "clientId",
+      "label": "Client ID",
+      "type": "secret",
+      "required": true,
+      "env": "JAMENDO_CLIENT_ID",
+      "help": "Register a free app at developer.jamendo.com to get one."
+    },
+    {
+      "key": "tags",
+      "label": "Tags (all must match)",
+      "type": "string",
+      "placeholder": "electronic chillout",
+      "help": "Jamendo genre, instrument or mood tags, separated by spaces or commas. Leave both tag fields blank for the whole catalogue, ranked by the order below.",
+      "affectsIds": false
+    },
+    {
+      "key": "fuzzytags",
+      "label": "Tags (any may match)",
+      "type": "string",
+      "placeholder": "ambient downtempo lounge",
+      "affectsIds": false
+    },
+    {
+      "key": "order",
+      "label": "Fill the catalogue by",
+      "type": "select",
+      "default": "popularity_total",
+      "options": [
+        { "value": "popularity_total", "label": "All-time popularity" },
+        { "value": "popularity_month", "label": "Popular this month" },
+        { "value": "listens_total", "label": "Most listened" },
+        { "value": "downloads_total", "label": "Most downloaded" },
+        { "value": "releasedate_desc", "label": "Newest releases" }
+      ],
+      "affectsIds": false
+    },
+    {
+      "key": "maxTracks",
+      "label": "Catalogue size (tracks)",
+      "type": "number",
+      "default": 1000,
+      "help": "How many tracks the station's library holds, up to 10000. Every one is analysed, so start small.",
+      "affectsIds": false
+    },
+    {
+      "key": "licenses",
+      "label": "Licences to play",
+      "type": "string",
+      "default": "ccby,ccbysa,ccbync,ccbyncnd",
+      "help": "Comma list of ccby, ccbysa, ccbync, ccbyncsa, ccbynd, ccbyncnd, cc0. The NC licences cover a non-commercial station only.",
+      "affectsIds": false
+    },
+    {
+      "key": "audioFormat",
+      "label": "Stream format",
+      "type": "select",
+      "default": "mp32",
+      "options": [
+        { "value": "mp32", "label": "MP3, VBR (good quality)" },
+        { "value": "mp31", "label": "MP3, 96 kbps" },
+        { "value": "ogg", "label": "Ogg Vorbis" },
+        { "value": "flac", "label": "FLAC" }
+      ],
+      "affectsIds": false
+    },
+    {
+      "key": "refreshHours",
+      "label": "Refresh the catalogue every (hours)",
+      "type": "number",
+      "default": 24,
+      "affectsIds": false
+    },
+    {
+      "key": "apiUrl",
+      "label": "API URL",
+      "type": "url",
+      "default": "https://api.jamendo.com/v3.0",
+      "help": "Leave as is.",
+      "affectsIds": false
+    }
+  ]
+}
